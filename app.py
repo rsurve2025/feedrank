@@ -3,6 +3,8 @@ from collections import Counter
 
 from fastapi import FastAPI
 
+from monitoring import instrument
+
 # (user, movie, time)
 EVENTS = [(1, "Alien", 1), (1, "Aliens", 2), (2, "Alien", 3), (2, "Aliens", 4), (2, "Heat", 5),
           (3, "Heat", 6), (3, "Ronin", 7), (4, "Alien", 8)]
@@ -19,3 +21,5 @@ def recommend_from(events: list, user: int, k: int = 3) -> list[str]:
 @app.get("/recommend/{user_id}")
 def recommend(user_id: int) -> dict:
     return {"user": user_id, "movies": recommend_from(EVENTS, user_id)}
+
+instrument(app)

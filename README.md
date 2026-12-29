@@ -11,3 +11,11 @@ Try: GET /recommend/4
 
 ## Not built yet
 MovieLens, time split, two-tower, FAISS, LightGBM, explanations, metrics.
+
+## Evaluate on MovieLens
+`python evaluate.py` compares popularity and co-watch with a time split. It replaces the MovieLens, time split and metrics items above. No results recorded yet.
+
+## Monitoring and docs
+`/metrics` is scraped by Prometheus (`docker compose up`, port 9090). Grafana, tracing and alert delivery are not set up.
+Eval: `python evaluate.py`.
+See `docs/decisions.md` and `docs/spikes.md`.
